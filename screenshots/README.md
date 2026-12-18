@@ -1,9 +1,12 @@
-# 제출용 화면 캡처 안내
+# 실제 배포 사이트 스크린샷
 
-실제 Chrome에서 index.html을 Live Server로 실행한 후 캡처합니다.
-모의 스크린샷을 만들어 실제 실행 화면으로 표시하지 않았습니다.
+배포 URL: https://soyeon74.github.io/codyssey-mission01-portfolio/
 
-1. 데스크톱: Chrome 개발자 도구(F12)에서 Ctrl+Shift+P → Capture full size screenshot. 파일명을 desktop.png로 저장.
-2. 모바일: 개발자 도구 Ctrl+Shift+M → 모바일 화면(예: 390 x 844), Capture full size screenshot. mobile.png로 저장.
-3. 다크 모드: 데스크톱 화면에서 상단 테마 버튼을 눌러 다크 모드로 변경 후 dark.png 저장.
-4. 위 세 이미지를 screenshots 폴더에 넣고, README에서 각 이미지가 보이도록 Markdown 이미지 링크를 추가합니다.
+| 파일 | 촬영 조건 |
+|---|---|
+| [desktop.jpg](desktop.jpg) | 배포 사이트 데스크톱 라이트 모드 첫 화면 (1348×926 이미지) |
+| [desktop-full.jpg](desktop-full.jpg) | 데스크톱에서 각 섹션을 스크롤해 애니메이션이 완료된 뒤 전체 페이지 캡처 (1348×4845 이미지) |
+| [mobile.webp](mobile.webp) | 사용자 제공 Galaxy Z Fold 6 412×968 Chrome 기기 에뮬레이션 캡처. 채팅에서 해상도가 축소된 이미지 |
+| [dark.jpg](dark.jpg) | 데스크톱 다크 모드 전환 후 새로고침한 실제 화면 (1348×926 이미지) |
+
+스크롤 애니메이션이 실행되는 페이지이므로 전체 페이지를 촬영할 때는 스크롤하여 각 섹션을 표시한 후 맨 위로 이동해서 캡처합니다.
