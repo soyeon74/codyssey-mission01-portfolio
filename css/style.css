@@ -8,6 +8,8 @@
   --font: "Pretendard", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
   --gap: 1rem; --radius: 1rem; --nav-height: 4.25rem; --max-width: 72rem;
 }
+/* dark-mode 클래스와 data-theme 속성은 동일한 다크 모드 변수군을 적용한다. */
+:root.dark-mode,
 [data-theme="dark"] {
   color-scheme: dark;
   --bg: #14221f; --surface: #1d302b; --tint: #182a25;

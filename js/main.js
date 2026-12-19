@@ -17,8 +17,10 @@ try {
 }
 let theme = ['light', 'dark'].includes(savedTheme) ? savedTheme : (systemTheme.matches ? 'dark' : 'light');
 const renderTheme = () => {
-  root.dataset.theme = theme;
   const isDark = theme === 'dark';
+  // theme을 단일 기준으로 사용해 CSS 클래스와 과제 지정 data-theme 속성을 동기화한다.
+  root.classList.toggle('dark-mode', isDark);
+  root.dataset.theme = theme;
   document.querySelector('#theme-icon').textContent = isDark ? '☀' : '☾';
   themeToggle.setAttribute('aria-pressed', String(isDark));
   themeToggle.setAttribute('aria-label', isDark ? '라이트 모드 전환' : '다크 모드 전환');
@@ -221,13 +223,16 @@ const renderField = (field) => {
   else field.classList.remove('invalid');
   field.setAttribute('aria-invalid', String(Boolean(error)));
 };
-fields.forEach((field) => {
-  field.addEventListener('input', () => {
-    formSuccess.hidden = true;
-    formState[field.id] = validateField(field);
-    renderField(field);
-  });
-});
+// input 이벤트는 부모 폼까지 버블링하므로 이벤트 위임으로 한 번만 등록한다.
+// 이름 있는 핸들러를 재사용할 수 있으며, 렌더링 중 리스너를 반복 등록하지 않는다.
+const handleFormInput = (event) => {
+  const field = event.target;
+  if (!fields.includes(field)) return;
+  formSuccess.hidden = true;
+  formState[field.id] = validateField(field);
+  renderField(field);
+};
+form.addEventListener('input', handleFormInput);
 form.addEventListener('submit', (event) => {
   event.preventDefault();
   formSuccess.hidden = true;
